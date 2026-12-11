@@ -1,0 +1,7 @@
+strategy,assumed_relative_reduction,reminders,baseline_observed_no_shows_in_target,expected_averted_no_shows,reminder_cost_USD,cost_per_expected_averted_no_show_USD,assumed_recovered_capacity_value_USD,net_capacity_value_less_reminder_cost_USD
+Universal reminders,0.1,2400,579,57.900000000000006,480.0,8.290155440414507,4632.0,4152.0
+Targeted top 30 percent,0.1,720,290,29.0,144.0,4.9655172413793105,2320.0,2176.0
+Universal reminders,0.2,2400,579,115.80000000000001,480.0,4.1450777202072535,9264.0,8784.0
+Targeted top 30 percent,0.2,720,290,58.0,144.0,2.4827586206896552,4640.0,4496.0
+Universal reminders,0.3,2400,579,173.7,480.0,2.7633851468048363,13896.0,13416.0
+Targeted top 30 percent,0.3,720,290,87.0,144.0,1.6551724137931034,6960.0,6816.0

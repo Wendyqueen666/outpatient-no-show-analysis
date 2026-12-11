@@ -1,0 +1,65 @@
+{
+  "synthetic": true,
+  "seed": 20261123,
+  "n": 12000,
+  "split_counts": {
+    "train": 7200,
+    "test": 2400,
+    "validation": 2400
+  },
+  "overall_no_show_count": 2897,
+  "overall_no_show_rate": 0.24141666666666667,
+  "test_no_show_count": 579,
+  "test_no_show_rate": 0.24125,
+  "majority_class_test_accuracy": 0.75875,
+  "selected_tree_depth": 5,
+  "deployment_model_selected_by_validation_auc": "Logistic regression",
+  "metrics": [
+    {
+      "model": "Logistic regression",
+      "validation_auc_before_refit": 0.6890081470253885,
+      "test_auc": 0.678498500036515,
+      "test_average_precision": 0.4105407626596578,
+      "test_accuracy_at_0.5": 0.7641666666666667,
+      "test_precision_at_0.5": 0.5408805031446541,
+      "test_recall_at_0.5": 0.14853195164075994,
+      "test_brier": 0.16891462484739936,
+      "targeted_count": 720,
+      "top30_precision": 0.4027777777777778,
+      "top30_recall": 0.5008635578583766,
+      "top30_observed_no_shows": 290
+    },
+    {
+      "model": "Decision tree",
+      "validation_auc_before_refit": 0.6602050966275104,
+      "test_auc": 0.6424685519827686,
+      "test_average_precision": 0.3524979895839343,
+      "test_accuracy_at_0.5": 0.755,
+      "test_precision_at_0.5": 0.46808510638297873,
+      "test_recall_at_0.5": 0.11398963730569948,
+      "test_brier": 0.17578211573666,
+      "targeted_count": 720,
+      "top30_precision": 0.36666666666666664,
+      "top30_recall": 0.45595854922279794,
+      "top30_observed_no_shows": 264
+    }
+  ],
+  "scenario_assumptions": {
+    "currency": "USD",
+    "cost_per_reminder": 0.2,
+    "value_per_recovered_slot": 80,
+    "relative_reductions": [
+      0.1,
+      0.2,
+      0.3
+    ],
+    "all_contacts_reachable": true,
+    "homogeneous_effect": true
+  },
+  "versions": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3",
+    "sklearn": "1.8.0"
+  }
+}
