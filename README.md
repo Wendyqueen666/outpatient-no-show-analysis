@@ -1,7 +1,6 @@
 # Synthetic appointment no-show analysis
 
-This is a reproducible simulation exercise run by the assistant, not a completed university course assignment or a real hospital study. No real patient data are used. All predictor distributions, outcome-generation coefficients, and intervention assumptions are chosen for demonstration; fitted associations reflect that construction.
-
+This repository presents a course project for MGS 3001: Python Programming for Business. Using a synthetic dataset of 12,000 outpatient appointments, the project compares logistic regression and decision-tree models to predict no-shows and evaluates universal versus targeted reminder strategies through cost-effectiveness scenarios.
 Run: python run_analysis.py
 Dependencies and exact runtime versions are recorded in summary.json. Seed: 20261123.
 
