@@ -1,15 +1,69 @@
-# Synthetic appointment no-show analysis
+# Predicting Outpatient Appointment No-Shows and Evaluating Reminder Strategies
 
-This repository presents a course project for MGS 3001: Python Programming for Business. Using a synthetic dataset of 12,000 outpatient appointments, the project compares logistic regression and decision-tree models to predict no-shows and evaluates universal versus targeted reminder strategies through cost-effectiveness scenarios.
-Run: python run_analysis.py
-Dependencies and exact runtime versions are recorded in summary.json. Seed: 20261123.
+**MGS 3001: Python Programming for Business | Wen Zhang**
 
-Each of 12,000 rows represents a distinct synthetic appointment with no repeated-patient structure. Eight predictors are available before attendance. The no_show outcome is sampled from a specified logistic data-generating model; coefficients are visible in the source. No hospital, investigator, or course affiliation is claimed.
+## Overview
 
-Stratified split: 7,200 training, 2,400 validation, 2,400 test. Tree depth is selected on validation AUC from 3, 5, 7, and 10 with minimum leaf size 60. Model family for the reminder scenario is selected by validation AUC. Final models refit on training plus validation; test outcomes are withheld from model selection. Metrics at threshold 0.5 and at a fixed top-30-percent capacity are both provided. The test cohort contains 579 no-shows. Logistic regression test AUC is 0.6785; the all-attend baseline accuracy is already 75.875%, so accuracy alone is misleading.
+A simulation-based course project using 12,000 synthetic outpatient appointments and eight pre-attendance predictors to compare logistic regression and decision trees, then evaluate how a limited reminder budget can be allocated. No real patient records or observed hospital intervention outcomes are used.
 
-For reminders, the selected model ranks test appointments without using their outcomes. The top 720 contain 290 of 579 observed synthetic no-shows. Reminder efficacy is NOT estimated from these data. Scenario assumptions: every selected appointment is reachable, each reminder costs USD 0.20, equal relative risk reductions of 10/20/30 percent across groups, and an illustrative USD 80 value per averted missed appointment. The latter represents notional recovered capacity, not demonstrated cash savings. Scenario counts are expected values and may be fractional. Real effects require causal evaluation; fairness, calibration across patient groups, privacy, and local costs require further assessment.
+## Predictive Results
 
-At an assumed 20% relative reduction: universal reminders cost USD 480 and avert an expected 115.8 no-shows; targeted reminders cost USD 144 and avert an expected 58.0. Targeting has lower intervention cost per expected averted no-show (USD 2.48 versus USD 4.15), but prevents fewer missed appointments overall. It is not unconditionally superior.
+![Held-out model performance](no_show_model_results.png)
 
-Files: source code; synthetic_appointments.csv; model_metrics.csv; assumption_based_scenarios.csv; summary.json.
+| Test metric | Logistic regression | Decision tree |
+|---|---:|---:|
+| ROC-AUC | 0.6785 | 0.6425 |
+| No-shows captured in highest-risk 30% | 50.1% | 45.6% |
+
+The logistic model identifies 290 of 579 synthetic test-set no-shows within the 720 highest-risk appointments. An all-attend baseline already achieves 75.875% accuracy, so accuracy alone is not an informative benchmark.
+
+## Data and Methods
+
+- Eight predictors: age, booking lead time, prior missed visits, travel time, income status, chronic-condition status, appointment timing and insurance coverage.
+- Stratified split: 7,200 training, 2,400 validation and 2,400 test records.
+- Decision-tree depth selected from 3, 5, 7 and 10 on validation ROC-AUC, with minimum leaf size 60. Model family is selected on validation performance.
+- Final models are refitted on training plus validation data before test evaluation. Test outcomes are withheld from model selection.
+
+```text
+Logistic model: P(no-show | X) = 1 / (1 + exp[-(intercept + beta X)])
+Recall at 30% capacity = no-shows in top 720 / all test no-shows
+```
+
+## Reminder-Strategy Results
+
+| Outcome | Universal reminders | Targeted reminders |
+|---|---:|---:|
+| Appointments contacted | 2,400 | 720 |
+| Reminder expenditure (US$) | 480 | 144 |
+| Expected no-shows averted | 115.8 | 58.0 |
+| Cost per expected no-show averted (US$) | **4.15** | **2.48** |
+
+Assumptions: US$0.20 per reminder, full reachability and a homogeneous 20% relative reduction in no-show risk. Expected counts are scenario calculations and can be fractional. Reminder effectiveness is not estimated from the appointment data.
+
+```text
+Reminder expenditure = appointments contacted * 0.20
+Expected no-shows averted = baseline no-shows in selected group * 0.20
+Cost per expected no-show averted = expenditure / expected no-shows averted
+```
+
+Targeting lowers reminder expenditure by 70% and unit cost by approximately 40%, while preventing fewer missed appointments overall. This illustrates a resource-allocation trade-off, not unconditional superiority.
+
+## Reproduce the Analysis
+
+```bash
+python run_analysis.py
+```
+
+Seed: 20261123. Exact runtime versions are recorded in [summary.json](summary.json). The outcome is sampled from a specified logistic data-generating model whose coefficients are visible in [run_analysis.py](run_analysis.py); there is no repeated-patient structure.
+
+| File | Contents |
+|---|---|
+| [run_analysis.py](run_analysis.py) | Data generation, model comparison and scenarios |
+| [synthetic_appointments.csv](synthetic_appointments.csv) | Synthetic appointment records |
+| [model_metrics.csv](model_metrics.csv) | Detailed predictive metrics |
+| [assumption_based_scenarios.csv](assumption_based_scenarios.csv) | Sensitivity scenarios at 10%, 20% and 30% relative risk reductions |
+| [summary.json](summary.json) | Runtime versions and numerical results |
+
+## Interpretation and Limitations
+
+Synthetic associations reflect the data-generating process. Prediction does not establish responsiveness to reminders. The optional US$80 value in the scenario file is illustrative recovered capacity, not demonstrated cash savings. Real deployment requires external validation, causal intervention evidence, subgroup calibration and fairness checks, and local cost assessment.
